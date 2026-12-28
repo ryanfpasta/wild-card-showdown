@@ -17,6 +17,19 @@
     return '<div class="gamecard gp-' + id + ' ' + (cls || '') + '"><div class="gi">' + g.icon + '</div><b>' + esc(g.name) + '</b><small>' + esc(g.tagline) + '</small></div>';
   }
 
+  // a game's first round: how it works, plus any twist in play
+  WCS.learnHtml = function (state, uu) {
+    var c = state.cur, g = WCS.game(c.gameId);
+    var t = c.twist && WCS.meta ? WCS.meta.twists[c.twist] : null;
+    var under = c.twist === 'underdog' && c.underdogs && c.underdogs.length
+      ? ' Scoring double: ' + c.underdogs.map(function (id) { return uu.who(id, ''); }).join(' ') : '';
+    var p = c.learn, list = p.title === 'Example' ? 'ul' : 'ol';
+    return '<div class="learn gp-' + c.gameId + '"><div class="learn-title"><span>' + g.icon + '</span> ' + esc(g.name) + '</div>' +
+      (p.title ? '<div class="learn-sub">' + esc(p.title) + '</div>' : '') +
+      '<' + list + '>' + p.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</' + list + '></div>' +
+      (t ? '<p class="learn-twist">' + t.icon + ' <b>' + esc(t.name) + ':</b> ' + esc(t.desc) + under + '</p>' : '');
+  };
+
   WCS.settingsSummary = function (state) {
     var s = state.settings, m = WCS.meta;
     var games = s.games.map(function (id) { var g = WCS.game(id); return g ? g.icon + ' ' + esc(g.name) : id; }).join(', ');
@@ -25,6 +38,7 @@
     return '<div class="summary"><div><b>' + mode + ':</b> ' + games + '</div>' +
       '<div><b>' + s.rounds + ' rounds</b> &middot; Wild cards: ' + esc(twist) + '</div>' +
       (s.games.indexOf('doodleDuel') >= 0 ? '<div>Drawing timer: ' + fmtSecs(s.drawSecs) + (s.doodleGuess ? ' &middot; with guessing round' : '') + '</div>' : '') +
+      (s.newPlayers ? '<div>New players: full explanations with examples</div>' : '') +
       '<div>Finale: Final Wager' + (s.showdown ? ' + Showdown Duel' : '') + '</div></div>';
   };
   function fmtSecs(n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }

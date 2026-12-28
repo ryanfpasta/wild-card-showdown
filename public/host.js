@@ -134,6 +134,11 @@
       return html + '<div class="bigtitle">⚔️ Showdown Duel</div><div class="versus">' + c.contestants.map(function (id) { return '<div>' + uu.av(id, 'big') + '<b>' + uu.name(id) + '</b></div>'; }).join('<span class="vs">VS</span>') + '</div>' +
         (c.stage === 'hidden' ? WCS.gameCard(null) : WCS.gameCard(c.gameId, 'reveal') + WCS.rulesCardHtml(s) + '<p class="host-status center">Everyone else is the audience.</p>');
     }
+    if (c.learn) {
+      var p = s.progress;
+      return html + WCS.learnHtml(s, uu) + '<p class="host-status center">Tap <b>Got it!</b> on your phone. ' + uu.name(s.dealerId) + ' carries on when everyone\'s ready.</p>' +
+        (p && p.total ? '<div class="tally">' + p.done + ' of ' + p.total + ' say they\'ve got it</div>' : '');
+    }
     html += c.finale ? '<div class="bigtitle">🏁 The Finale</div><p class="host-status center">Points &times;' + WCS.meta.finaleMult + ' and every wager is on the line.</p>' : '<div class="bigtitle">Round ' + s.round + '</div>';
     html += '<div class="host-intro">';
     if (c.twist) {

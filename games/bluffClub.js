@@ -162,6 +162,21 @@ module.exports = {
   icon: '🎭',
   tagline: 'One weird true fact. Write a fake answer. Spot the truth.',
   rule: 'Write a fake answer to a true fact. Then find the real one.',
+  howto: [
+    'You get a true fact with a blank in it.',
+    "Write a fake answer that sounds real. Don't write the truth!",
+    'Then find the real one: +100. Each player who picks your fake: +50.',
+  ],
+  tips: [
+    "The real answer is hidden among everyone's fakes.",
+    'Short, plain fakes fool the most people.',
+  ],
+  example: [
+    'Fact: "A group of crows is called a ___."',
+    'Ann writes the fake "gossip". The real answer is "murder".',
+    'Bo picks "gossip": Ann gets +50 for fooling Bo.',
+    'Cy picks "murder": Cy gets +100 for finding the truth.',
+  ],
   duelRule: 'Both write a fake answer. Score for every audience member you fool.',
   start, message, view, waiting, check,
   isTruth,

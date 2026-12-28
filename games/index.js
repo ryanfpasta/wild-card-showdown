@@ -7,7 +7,9 @@
 //   3. how points are awarded          -> ctx.award(playerId, points, kind)
 //
 // A game module exports:
-//   id, name, icon, tagline, duelRule
+//   id, name, icon, tagline, rule, duelRule
+//   howto, tips, example        lines shown before the game's first round (tips and example
+//                               only when the dealer says there are new players)
 //   start(ctx)                  begin a round: set ctx.g (the game's own state) and a ctx.timer
 //   message(ctx, pid, a, v)     a player action {t:'game', a, v} from a phone
 //   view(ctx, pid)              JSON for one phone (pid) or the host screen (pid = null). Must not leak secrets.

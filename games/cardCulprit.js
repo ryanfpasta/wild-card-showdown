@@ -180,6 +180,21 @@ module.exports = {
   icon: '🕵️',
   tagline: 'Answer the question. Then guess who wrote what.',
   rule: 'Answer the question. Then guess who wrote each anonymous answer.',
+  howto: [
+    'Answer the question on your phone. Your name is hidden.',
+    'Answers appear one at a time: guess who wrote each.',
+    '+100 for a right guess, +50 for every player you fool.',
+  ],
+  tips: [
+    "You will see your own answer come up too. Don't give yourself away.",
+    'Sneaky tip: write the way someone else would.',
+  ],
+  example: [
+    'Question: "The worst thing to hear from your barber:"',
+    'Ann writes "Oops." and it shows up with no name.',
+    'Bo guesses that Ann wrote it. Right: Bo gets +100.',
+    'Cy guesses that Bo wrote it. Wrong: Ann gets +50 for fooling Cy.',
+  ],
   duelRule: 'Both answer the same question. The audience votes for the best answer.',
   start, message, view, waiting, check,
 };

@@ -41,6 +41,7 @@ function defaultSettings() {
     twistFreq: 2,                     // index into C.TWIST_LEVELS
     drawSecs: 120,
     doodleGuess: true,                // Doodle Duel: guess-the-prompt step
+    newPlayers: false,                // fuller explanations with an example
     showdown: true,                   // Showdown Duel after the finale
   };
 }
@@ -209,7 +210,8 @@ function chooseGame(room, special) {
 
 function chooseTwist(room, participants) {
   const level = C.TWIST_LEVELS[room.settings.twistFreq] || C.TWIST_LEVELS[0];
-  if (!level.p || Math.random() >= level.p) return null;
+  // round one is always plain: first-timers are still learning the game itself
+  if (room.round < 2 || !level.p || Math.random() >= level.p) return null;
   const scores = participants.map(id => room.players.get(id).score);
   const allEqual = scores.every(s => s === scores[0]);
   let cands = Object.keys(C.TWISTS).filter(id => {
@@ -288,6 +290,7 @@ function startGame(room) {
   for (const id of room.order) stats(room, id);
   room.history = []; room.badges = {}; room.board = null; room.wagers = {}; room.recap = null;
   room.round = 0; room.rotation = []; room.lastGame = null; room.lastTwist = null;
+  room.taught = {};                    // games whose rules this table has been shown
   room.paused = false;
   room.startedAt = Date.now(); room.logged = false;
   // fresh id for this game: drawing ids and typed drafts are keyed on it, so nothing from the
@@ -345,10 +348,44 @@ function startPlay(room) {
   const cur = room.cur;
   if (!cur || room.phase !== 'intro') return;
   cur.hidden = false;
+  // a game's first round stays on its explanation until the dealer moves it on
+  if (C.RULES && !cur.duel && !room.taught[cur.gameId] && !cur.learn) {
+    cur.learn = { pages: learnPages(room, GAME[cur.gameId]), page: 0, ready: {} };
+    room.step += 1;
+    return broadcast(room);
+  }
+  if (!cur.duel) room.taught[cur.gameId] = true;
+  cur.learn = null;
   room.phase = 'play';
   cur.ctx = makeCtx(room);
   GAME[cur.gameId].start(cur.ctx);
   broadcast(room);
+}
+
+// what gets explained: one short page, or two fuller ones when there are new players
+function learnPages(room, game) {
+  const off = game.noGuess && !room.settings.doodleGuess ? game.noGuess : null;
+  const howto = (off || game).howto;
+  if (!room.settings.newPlayers) return [{ title: '', lines: howto }];
+  return [
+    { title: 'How it works', lines: howto.concat(game.tips) },
+    { title: 'Example', lines: (off || game).example },
+  ];
+}
+
+// the dealer's "next": the following page, or the round itself after the last one
+function learnNext(room) {
+  const learn = room.cur.learn;
+  if (learn.page + 1 >= learn.pages.length) return startPlay(room);
+  learn.page += 1;
+  learn.ready = {};
+  room.step += 1;
+  broadcast(room);
+}
+
+// the players whose "Got it" the dealer is watching for
+function readyIds(room) {
+  return room.cur.participants.filter(id => { const p = room.players.get(id); return id !== room.dealerId && p && p.connected; });
 }
 
 function ranksOf(room) {
@@ -691,14 +728,17 @@ function recheck(room) {
 // views
 // ---------------------------------------------------------------------------
 function settingsView(s) {
-  return { mode: s.mode, single: s.single, mix: s.mix, rounds: s.rounds, twistFreq: s.twistFreq, drawSecs: s.drawSecs, doodleGuess: s.doodleGuess, showdown: s.showdown, games: enabledGames(s) };
+  return { mode: s.mode, single: s.single, mix: s.mix, rounds: s.rounds, twistFreq: s.twistFreq, drawSecs: s.drawSecs, doodleGuess: s.doodleGuess, newPlayers: s.newPlayers, showdown: s.showdown, games: enabledGames(s) };
 }
 
 function viewFor(room, pid) {
   const cur = room.cur;
   const inPlay = room.phase === 'play' && cur && cur.ctx;
   const game = inPlay ? GAME[cur.gameId] : null;
-  const waiting = inPlay ? game.waiting(cur.ctx) : (room.phase === 'wager' ? Object.fromEntries(room.wagerIds.map(id => [id, room.wagers[id] != null])) : null);
+  const learn = room.phase === 'intro' && cur ? cur.learn : null;
+  const waiting = inPlay ? game.waiting(cur.ctx)
+    : learn ? Object.fromEntries(readyIds(room).map(id => [id, !!learn.ready[id]]))
+    : (room.phase === 'wager' ? Object.fromEntries(room.wagerIds.map(id => [id, room.wagers[id] != null])) : null);
   const inRound = id => !!(cur && cur.participants.includes(id)) || (room.phase === 'wager' && room.wagerIds.includes(id));
 
   // only counts go to the screens: naming who is still thinking gives away whose card or drawing is up
@@ -729,6 +769,11 @@ function viewFor(room, pid) {
       contestants: cur.duel ? cur.duel.contestants : null, underdogs: cur.underdogs,
       stage: cur.hidden ? 'hidden' : 'shown',
     };
+    if (learn) {
+      const page = learn.pages[learn.page];
+      v.cur.learn = { title: page.title, lines: page.lines, last: learn.page === learn.pages.length - 1 };
+      v.cur.ready = !!(pid && learn.ready[pid]);
+    }
     if (cur.duel && pid) v.cur.role = cur.duel.contestants.includes(pid) ? 'contestant' : 'audience';
   }
   if (inPlay) v.game = game.view(cur.ctx, pid);
@@ -922,6 +967,7 @@ function handle(ws, m) {
       if (Number.isInteger(q.twistFreq) && C.TWIST_LEVELS[q.twistFreq]) s.twistFreq = q.twistFreq;
       if (C.DRAW_CHOICES.includes(q.drawSecs)) s.drawSecs = q.drawSecs;
       if (typeof q.doodleGuess === 'boolean') s.doodleGuess = q.doodleGuess;
+      if (typeof q.newPlayers === 'boolean') s.newPlayers = q.newPlayers;
       if (typeof q.showdown === 'boolean') s.showdown = q.showdown;
       broadcast(room);
       break;
@@ -935,6 +981,17 @@ function handle(ws, m) {
       if (room.phase !== 'play' || room.paused || !room.cur || !room.cur.ctx) break;
       if (typeof m.a !== 'string') break;
       GAME[room.cur.gameId].message(room.cur.ctx, pid, m.a, m.v);
+      break;
+    case 'ready': {     // "Got it" on a new game's rules
+      const cur = room.cur;
+      if (room.phase !== 'intro' || !cur || !cur.learn || !cur.participants.includes(pid)) break;
+      cur.learn.ready[pid] = true;
+      broadcast(room);
+      break;
+    }
+    case 'learnNext':   // the dealer moves the explanation on
+      if (!isDealer || room.phase !== 'intro' || room.paused || !room.cur || !room.cur.learn || m.step !== room.step) break;
+      learnNext(room);
       break;
     case 'wager': {
       if (room.phase !== 'wager' || room.paused || !room.wagerIds.includes(pid) || room.wagers[pid] != null) break;
@@ -950,7 +1007,8 @@ function handle(ws, m) {
       if (!isDealer || room.phase === 'lobby' || room.phase === 'final') break;
       if (m.step != null && m.step !== room.step) break;   // a late double-tap: that step is already over
       if (room.paused) { room.paused = false; }
-      if (room.t.fn) fire(room);
+      if (room.phase === 'intro' && room.cur && room.cur.learn) learnNext(room);
+      else if (room.t.fn) fire(room);
       break;
     case 'pause':
       if (isDealer) { pause(room); broadcast(room); }

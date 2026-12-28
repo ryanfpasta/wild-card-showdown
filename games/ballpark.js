@@ -163,6 +163,21 @@ module.exports = {
   icon: '🎯',
   tagline: 'Guess the number. Then bet on who is closest.',
   rule: 'Guess the number, then bet on whose guess is closest. Over or under, closest wins.',
+  howto: [
+    'The answer is a number. Type your best guess.',
+    'Bet your two chips on whose guess is closest.',
+    'Over or under, closest wins: +100, and +50 per winning chip.',
+  ],
+  tips: [
+    'You can split your two chips or put both on one guess.',
+    'You may bet on your own guess.',
+  ],
+  example: [
+    'Question: "How many squares are on a chessboard?" (64)',
+    'Guesses: Ann 40, Bo 70, Cy 100.',
+    'Bo is closest, even though it is over: Bo gets +100.',
+    "Cy put both chips on Bo's guess: Cy gets +100.",
+  ],
   duelRule: 'Both guess a number. The audience bets on who is closer.',
   noReverse: true,   // there is nobody to fool, so Reverse Scoring would only halve the points
   start, message, view, waiting, check,

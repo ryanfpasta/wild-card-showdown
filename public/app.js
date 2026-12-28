@@ -330,6 +330,7 @@
     }).join('');
     var hasDoodle = s.games.indexOf('doodleDuel') >= 0;
     return '<div class="setup"><h3>Dealer setup</h3>' +
+      toggle('newPlayers', s.newPlayers, 'New players tonight?', 'Fuller explanations with an example before each game') +
       '<label>What are we playing?</label>' +
       seg('mode', [{ v: 'single', label: 'One game' }, { v: 'rotation', label: 'All four' }, { v: 'mix', label: 'Custom mix' }], s.mode) +
       '<div class="gamepicks">' + gameCards + '</div>' +
@@ -367,6 +368,16 @@
         '<p class="hint center">' + (c.role === 'contestant' ? 'You\'re in the duel! Every audience vote is worth ' + WCS.meta.duelPts + ' points.' : c.role === 'audience' ? 'You\'re the audience. Your votes decide it.' : '') + '</p>' +
         (c.stage === 'hidden' ? WCS.gameCard(null) : WCS.gameCard(c.gameId, 'reveal') + '<p class="hint center">' + esc(WCS.game(c.gameId).duelRule) + '</p>');
       return html;
+    }
+    if (c.learn) {
+      var p = state.progress;
+      var foot = isDealer()
+        ? (p && p.total ? '<div class="tally">' + p.done + ' of ' + p.total + ' say they\'ve got it</div>' : '') +
+          '<button class="btn" id="learnNextBtn">' + (c.learn.last ? 'Start the round' : 'Show an example') + '</button>'
+        : !state.inRound ? '<p class="hint">You\'ll be dealt in next round.</p>'
+        : c.ready ? '<p class="hint">' + uu.name(state.dealerId) + ' will carry on when everyone\'s ready.</p>'
+        : '<button class="btn" id="readyBtn">Got it!</button>';
+      return topbar(roundLabel()) + WCS.learnHtml(state, uu) + foot;
     }
     if (c.finale) {
       html += '<div class="bigtitle">🏁 The Finale</div><p class="hint center">Points &times;' + WCS.meta.finaleMult + ' and every wager is on the line.</p>';
@@ -622,6 +633,8 @@
     }
     if (t.id === 'muteBtn') { WCS.setMuted(!WCS.isMuted()); t.textContent = WCS.isMuted() ? '🔇' : '🔊'; if (!WCS.isMuted()) WCS.sfx('pop'); return; }
     if (t.id === 'dealerBtn') return openDealerMenu();
+    if (t.id === 'readyBtn') return sendMsg({ t: 'ready' });
+    if (t.id === 'learnNextBtn') return sendMsg({ t: 'learnNext', step: state.step });
     if (t.id === 'resumeBtn') return sendMsg({ t: 'resume' });
     if (t.dataset.look) return openLookSheet(false);
     if (t.dataset.manage) return openManage(t.dataset.manage);

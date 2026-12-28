@@ -63,13 +63,19 @@ If the dealer's phone drops out, the next player becomes dealer.
 
 HOW A NIGHT GOES
 ----------------
-Each round starts with a card flip: sometimes a WILD CARD twist:
+Each round starts with a card flip: sometimes a WILD CARD twist (never
+in round one):
   Double Down      every point this round counts double
   Steal            the round's top scorer steals 20% from the leader
   Underdog         last place scores double this round
   Mystery Round    the game stays secret until the last second
   Speed Round      every timer is cut in half
   Reverse Scoring  fooling people pays double, guessing right pays half
+The first time each game comes up, its rules show on every phone and the
+TV until the dealer taps "Start the round"; players can tap "Got it!" so
+the dealer knows who is ready. If the dealer switches on "New players
+tonight?" in the lobby, each game gets a fuller explanation and then a
+worked example.
 After every round: drumroll, then the leaderboard slides into place with
 rank arrows, points earned, and live badges that can change hands
 (Master Liar, Bloodhound, Truth Seeker, Picasso, Terrible Artist, Poker Face).
@@ -134,6 +140,7 @@ Settings you can change before running "node server.js" (milliseconds):
   PORT (3000)  ANSWER_MS (90000)  GUESS_MS (30000)  VOTE_MS (30000)
   CC_ANSWER_MS (120000)  CC_GUESS_MS (45000)  CC_REVEAL_MS (12000)
   BP_GUESS_MS (40000)  BP_BET_MS (40000)  BP_REVEAL_MS (12000)
-  REVEAL_MS (9000)  SCORES_MS (25000)  INTRO_MS (5000)  WAGER_MS (30000)
+  REVEAL_MS (9000)  SCORES_MS (10000)  INTRO_MS (5000)  WAGER_MS (30000)
+  RULES (1; 0 skips the explanation before each game)
   RECAP_MS (7000)  SHOW_MS (6000)  MIN_PLAYERS (3; start.bat sets 2 for testing)
 Big screen: http://localhost:3000/host

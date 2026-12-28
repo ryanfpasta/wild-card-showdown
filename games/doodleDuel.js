@@ -257,6 +257,33 @@ module.exports = {
   icon: '🎨',
   tagline: 'Draw your secret prompt with a finger. Vote for the best.',
   rule: 'Draw your secret prompt. Guess which prompt each drawing was, then vote for the best.',
+  howto: [
+    "Draw your secret prompt with your finger, then tap I'm done.",
+    'Guess which prompt each drawing was.',
+    'Vote for your favourite. Every vote scores +100.',
+  ],
+  tips: [
+    'No art skill needed: a clear drawing beats a pretty one.',
+    "You can't vote for your own drawing.",
+  ],
+  example: [
+    "Ann's secret prompt: \"a penguin in flip-flops\". Ann draws it.",
+    'Bo guesses the prompt correctly: Bo +100, Ann +50.',
+    "Then two players vote for Ann's drawing: Ann +200.",
+  ],
+  // used when the dealer has switched the guessing round off
+  noGuess: {
+    howto: [
+      "Draw your secret prompt with your finger, then tap I'm done.",
+      "Look at everyone's drawings.",
+      'Vote for your favourite. Every vote scores +100.',
+    ],
+    example: [
+      "Ann's secret prompt: \"a penguin in flip-flops\". Ann draws it.",
+      'Everyone looks at all the drawings.',
+      "Two players vote for Ann's drawing: Ann +200.",
+    ],
+  },
   duelRule: 'Both draw the same prompt. The audience votes for the best drawing.',
   start, message, view, waiting, check, drawings,
 };
