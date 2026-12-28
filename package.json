@@ -1,7 +1,7 @@
 {
   "name": "wild-card-showdown",
   "version": "2.0.0",
-  "description": "Wild Card Showdown - a phone party game hub for 3 to 8 players (Card Culprit, Bluff Club, Doodle Duel)",
+  "description": "Wild Card Showdown - a phone party game hub for 3 to 8 players (Card Culprit, Bluff Club, Doodle Duel, Ballpark)",
   "main": "server.js",
   "private": true,
   "scripts": {

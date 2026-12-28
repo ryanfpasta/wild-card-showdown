@@ -284,7 +284,7 @@
       else if (peek.phase !== 'lobby') status = '<p class="hint">A game is on. You\'ll be dealt in at the next round.</p>';
     }
     return '<h1 class="logo">Wild Card <span>Showdown</span></h1>' +
-      '<p class="tagline">Three games. One table. Nobody\'s safe.</p>' +
+      '<p class="tagline">Four games. One table. Nobody\'s safe.</p>' +
       '<form id="joinForm" autocomplete="off" class="stack">' +
         '<div><label for="code">Table code</label>' +
         '<input type="text" id="code" class="code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(form.code || '') + '" placeholder="ABCD"></div>' +
@@ -331,7 +331,7 @@
     var hasDoodle = s.games.indexOf('doodleDuel') >= 0;
     return '<div class="setup"><h3>Dealer setup</h3>' +
       '<label>What are we playing?</label>' +
-      seg('mode', [{ v: 'single', label: 'One game' }, { v: 'rotation', label: 'All three' }, { v: 'mix', label: 'Custom mix' }], s.mode) +
+      seg('mode', [{ v: 'single', label: 'One game' }, { v: 'rotation', label: 'All four' }, { v: 'mix', label: 'Custom mix' }], s.mode) +
       '<div class="gamepicks">' + gameCards + '</div>' +
       '<label>Rounds</label>' + seg('rounds', m.roundChoices.map(function (n) { return { v: n, label: String(n) }; }), s.rounds) +
       '<label>Wild card twists</label>' + seg('twistFreq', m.twistLevels.map(function (l) { return { v: l.id, label: l.name.replace('Every round', 'Always') }; }), s.twistFreq) +

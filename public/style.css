@@ -108,11 +108,8 @@ input.code { text-transform: uppercase; letter-spacing: .35em; text-align: cente
 .players li.me { outline: 2px solid rgba(233,196,106,.6); }
 .players li.lead { background: rgba(233,196,106,.18); }
 
-.waiting { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.waiting .w { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 56px; font-size: 11px; color: var(--muted); text-align: center; }
-.waiting .w span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 56px; }
-.waiting .w.done .chip { box-shadow: 0 0 0 3px var(--gold), 0 2px 0 rgba(0,0,0,.35); }
-.waiting .w:not(.done) .chip { opacity: .45; }
+.waiting { text-align: center; color: var(--muted); }
+.host .waiting { font-size: 22px; }
 
 /* ---------- cards ---------- */
 .card {
@@ -242,6 +239,7 @@ body.host { font-size: 20px; }
 :root {
   --purple: #4a2a6e; --purple-dark: #331c4f;
   --teal: #12655f; --teal-dark: #0b4743;
+  --rust: #9a4a1c; --rust-dark: #6e330f;
   --red: #e05a47;
 }
 .center { text-align: center; }
@@ -553,8 +551,6 @@ button.doodle-frame:active, button.doodle-frame.picked { border-color: var(--gol
 .host .podium .step b { font-size: 22px; }
 .host .podium .block { font-size: 40px; }
 .host .podium .p1 .block { height: 150px; } .host .podium .p2 .block { height: 105px; } .host .podium .p3 .block { height: 70px; }
-.host .waiting .w { width: 72px; font-size: 14px; }
-.host .waiting .w span:last-child { max-width: 72px; }
 .host .gamestrip.big .twistchip { padding: 3px 14px; }
 .host .entries .acard { font-size: 28px; }
 .host .results li { font-size: 20px; }
@@ -563,9 +559,6 @@ button.doodle-frame:active, button.doodle-frame.picked { border-color: var(--gol
 .host .paused-box h2 { font-size: 48px; }
 .host .host-right { min-width: 0; }
 
-/* waiting chips for card avatars */
-.waiting .w.done .av { box-shadow: 0 0 0 3px var(--gold), 0 2px 0 rgba(0,0,0,.35); }
-.waiting .w:not(.done) .av { opacity: .45; }
 
 @media (max-width: 820px) {
   .host-wrap.compact { grid-template-columns: 1fr; }
@@ -654,3 +647,30 @@ button.doodle-frame:active, button.doodle-frame.picked { border-color: var(--gol
 .host .goal { position: static; font-size: 26px; padding: 14px 20px; border-width: 3px; }
 .host .goal-tag { font-size: 16px; }
 .host .goal-extra { font-size: 20px; }
+
+/* ---------- Ballpark ---------- */
+.gamecard.gp-ballpark { background: var(--rust); border-color: var(--rust-dark); }
+.gamepick.on.gp-ballpark .gi { background: none; }
+.qcard.ballpark { background-color: var(--rust); border-color: var(--rust-dark); }
+.howto-card.gp-ballpark { border-color: var(--rust); box-shadow: inset 12px 0 0 var(--rust), 0 12px 30px rgba(0,0,0,.4); }
+.rulescard.gp-ballpark { background: var(--rust); }
+.theme-ballpark .goal-tag, .theme-ballpark .goal-text b { color: var(--rust); }
+.acard input[inputmode="decimal"] { text-align: center; font-size: 30px; }
+.bp-line { display: flex; flex-direction: column; gap: 8px; }
+.bp-spot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 2px solid transparent; background: rgba(0,0,0,.24); color: var(--text); font: inherit; text-align: left; }
+button.bp-spot { cursor: pointer; touch-action: manipulation; }
+button.bp-spot:active, .bp-spot.chipped { border-color: var(--gold); }
+.bp-spot.won { background: #e8f6df; color: var(--ink); box-shadow: 0 0 0 4px #2e9e5b; }
+.bp-num { font-family: var(--serif); font-size: 24px; min-width: 80px; }
+.bp-who { display: flex; flex-wrap: wrap; gap: 4px 10px; flex: 1; }
+.bp-chips { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; }
+.bp-flag { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #1f7a45; }
+.bp-answer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--gold); color: var(--ink); }
+.bp-answer b { font-family: var(--serif); font-size: 30px; }
+.bp-points { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.host .qcard.ballpark.small { font-size: 24px; padding: 10px 18px; }
+.host .bp-line { gap: 6px; }
+.host .bp-spot, .host .bp-answer { min-height: 0; padding: 4px 16px; }
+.host .bp-num { font-size: 28px; min-width: 130px; }
+.host .bp-answer b { font-size: 36px; }
+.host .bp-points { font-size: 20px; }

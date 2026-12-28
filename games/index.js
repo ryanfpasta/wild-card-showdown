@@ -37,4 +37,5 @@ module.exports = [
   require('./cardCulprit'),
   require('./bluffClub'),
   require('./doodleDuel'),
+  require('./ballpark'),
 ];

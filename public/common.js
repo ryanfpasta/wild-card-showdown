@@ -69,9 +69,8 @@
   };
 
   WCS.waitingChips = function (state) {
-    return state.players.filter(function (p) { return p.done === true || p.done === false; }).map(function (p) {
-      return '<div class="w' + (p.done ? ' done' : '') + '">' + WCS.avatar(p, 'small') + '<span>' + esc(p.real || p.name) + '</span></div>';
-    }).join('');
+    var p = state.progress;
+    return p ? '<div class="tally">' + p.done + ' of ' + p.total + ' locked in</div>' : '';
   };
 
   // ---------- timers ----------

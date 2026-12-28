@@ -65,7 +65,7 @@
       var h = '<div class="sub">Drawing ' + (g.index + 1) + ' of ' + g.total + ' &middot; Which prompt was it?</div>' + (g.phase === 'guess' ? u.timer() : '') + frame(g.drawing, 'big');
       if (g.phase === 'guessReveal') {
         var mine = g.points && g.points[s.you];
-        return h + '<div class="youbox">' + (g.mine ? 'Your masterpiece!' : 'Drawn by') + ' ' + u.who(g.artistId) + (mine ? ' <b>+' + mine + '</b>' : '') + '</div>' + choicesHtml(s, u) + u.timer();
+        return h + '<div class="youbox">' + (g.mine ? 'Your masterpiece!' : 'The artist stays secret until after the vote.') + (mine ? ' <b>+' + mine + '</b>' : '') + '</div>' + choicesHtml(s, u) + u.timer();
       }
       if (g.mine) return h + '<h2>This one\'s yours!</h2><p class="hint">Watch them try to work it out&hellip;</p>' + u.waiting();
       if (!s.inRound) return h + u.spectating() + choicesHtml(s, u);
@@ -87,7 +87,7 @@
     if (g.phase === 'guess' || g.phase === 'guessReveal') {
       return '<div class="host-status">Drawing ' + (g.index + 1) + ' of ' + g.total + ' &middot; Which prompt was it?</div>' +
         '<div class="host-split">' + frame(g.drawing, 'host-big') + '<div>' +
-        (g.phase === 'guessReveal' ? '<div class="youbox">Drawn by ' + u.who(g.artistId, '') + '</div>' : u.timer()) +
+        (g.phase === 'guessReveal' ? '<div class="youbox">Who drew it? Revealed after the vote.</div>' : u.timer()) +
         choicesHtml(s, u) + (g.phase === 'guess' ? u.waiting() : '') + '</div></div>';
     }
     if (g.phase === 'vote') return '<div class="host-status">Vote for your favourite on your phone</div>' + (g.duelPrompt ? '<div class="card qcard doodle small">' + esc(g.duelPrompt) + '</div>' : '') + u.timer() + gallery(s, u, true) + u.waiting();

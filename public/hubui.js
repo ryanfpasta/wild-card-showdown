@@ -21,7 +21,7 @@
     var s = state.settings, m = WCS.meta;
     var games = s.games.map(function (id) { var g = WCS.game(id); return g ? g.icon + ' ' + esc(g.name) : id; }).join(', ');
     var twist = m ? m.twistLevels[s.twistFreq].name : '';
-    var mode = s.mode === 'single' ? 'Just one game' : s.mode === 'rotation' ? 'All three in rotation' : 'Custom mix';
+    var mode = s.mode === 'single' ? 'Just one game' : s.mode === 'rotation' ? 'All four in rotation' : 'Custom mix';
     return '<div class="summary"><div><b>' + mode + ':</b> ' + games + '</div>' +
       '<div><b>' + s.rounds + ' rounds</b> &middot; Wild cards: ' + esc(twist) + '</div>' +
       (s.games.indexOf('doodleDuel') >= 0 ? '<div>Drawing timer: ' + fmtSecs(s.drawSecs) + (s.doodleGuess ? ' &middot; with guessing round' : '') + '</div>' : '') +

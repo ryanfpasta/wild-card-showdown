@@ -30,7 +30,7 @@ function start(ctx) {
     g.strokes[id] = [];
     g.points[id] = 0;
   }
-  const ms = Math.min(C.DRAW_MAX_MS, Math.max(10000, (ctx.settings.drawSecs || 180) * 1000));
+  const ms = Math.min(C.DRAW_MAX_MS, Math.max(10000, (ctx.settings.drawSecs || 120) * 1000));
   ctx.timer(ctx.ms(ms), () => endDraw(ctx));
 }
 
@@ -230,9 +230,9 @@ function view(ctx, pid) {
       v.canGuess = g.phase === 'guess' && !!pid && guessers(ctx).includes(pid) && g.guesses[pid] === undefined;
       if (g.phase === 'guessReveal') {
         v.answer = g.choices.indexOf(g.prompts[g.order[g.idx]]);
-        v.artistId = g.order[g.idx];
         v.guesses = g.guesses;
-        v.points = g.pts;
+        // who drew it stays secret until the favourites vote is over, so only send your own points
+        v.points = pid && g.pts[pid] ? { [pid]: g.pts[pid] } : {};
       }
     }
   } else if (g.phase === 'vote' || g.phase === 'results') {

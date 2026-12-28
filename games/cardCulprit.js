@@ -17,7 +17,7 @@ function voters(ctx) {
 
 function start(ctx) {
   ctx.g = { phase: 'answer', prompt: ctx.pick('prompts', PROMPTS), answers: {}, cards: [], idx: 0, guesses: {}, pts: {}, votes: {} };
-  ctx.timer(ctx.ms(C.ANSWER_MS), () => endAnswers(ctx));
+  ctx.timer(ctx.ms(C.CC_ANSWER_MS), () => endAnswers(ctx));
 }
 
 function endAnswers(ctx) {
@@ -44,7 +44,7 @@ function startGuess(ctx, i) {
   g.phase = 'guess';
   g.guesses = {};
   g.pts = {};
-  ctx.timer(ctx.ms(C.GUESS_MS), () => endGuess(ctx));
+  ctx.timer(ctx.ms(C.CC_GUESS_MS), () => endGuess(ctx));
   ctx.update();
   check(ctx);
 }
@@ -67,7 +67,7 @@ function endGuess(ctx) {
   }
   g.pts = pts;
   g.phase = 'reveal';
-  ctx.timer(C.REVEAL_MS, () => startGuess(ctx, g.idx + 1));
+  ctx.timer(C.CC_REVEAL_MS, () => startGuess(ctx, g.idx + 1));
   ctx.update();
 }
 

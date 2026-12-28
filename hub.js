@@ -39,7 +39,7 @@ function defaultSettings() {
     mix: Object.fromEntries(GAME_IDS.map(id => [id, true])),
     rounds: 6,
     twistFreq: 2,                     // index into C.TWIST_LEVELS
-    drawSecs: 180,
+    drawSecs: 120,
     doodleGuess: true,                // Doodle Duel: guess-the-prompt step
     showdown: true,                   // Showdown Duel after the finale
   };
@@ -126,7 +126,7 @@ function stats(room, id) {
   if (!room.stats[id]) {
     room.stats[id] = {
       ccCorrect: 0, ccCards: 0, ccCaught: 0, ccFooled: 0, bluffFooled: 0, bluffTruths: 0,
-      doodleDrawn: 0, doodleVotes: 0, doodleRight: 0, biggestLoss: 0, lossWhy: '', wager: 0, leadRounds: 0,
+      doodleDrawn: 0, doodleVotes: 0, doodleRight: 0, bpClosest: 0, biggestLoss: 0, lossWhy: '', wager: 0, leadRounds: 0,
     };
   }
   return room.stats[id];
@@ -309,8 +309,9 @@ function startRound(room) {
   room.round += 1;
   const finale = room.round >= room.settings.rounds;
   const participants = connectedIds(room);
-  const twist = finale ? null : chooseTwist(room, participants);
+  let twist = finale ? null : chooseTwist(room, participants);
   const gameId = chooseGame(room, finale);
+  if (twist === 'reverse' && GAME[gameId].noReverse) twist = 'doubleDown';
   room.cur = newCur(room, { gameId, twist, finale, participants, hidden: finale || twist === 'mystery' });
   if (twist === 'underdog') {
     const low = Math.min(...participants.map(id => room.players.get(id).score));
@@ -492,6 +493,7 @@ const LIVE_BADGES = [
   { id: 'truthSeeker', name: 'Truth Seeker', icon: '🔍', desc: 'Spotted the most real answers in Bluff Club', pick: r => best(r, 'bluffTruths', 'max', 1) },
   { id: 'picasso', name: 'Picasso', icon: '🖼️', desc: 'Most votes for their drawings', pick: r => artistBadge(r, 'max') },
   { id: 'terribleArtist', name: 'Terrible Artist', icon: '🖍️', desc: 'Fewest votes for their drawings', pick: r => artistBadge(r, 'min') },
+  { id: 'sharpshooter', name: 'Sharpshooter', icon: '🏹', desc: 'Closest most often in Ballpark', pick: r => best(r, 'bpClosest', 'max', 1) },
   { id: 'pokerFace', name: 'Poker Face', icon: '😐', desc: 'Nobody could pin them down in Card Culprit', pick: pokerFace },
 ];
 const BADGE = Object.fromEntries(LIVE_BADGES.map(b => [b.id, b]));
@@ -606,6 +608,7 @@ function buildAwards(room) {
       truthSeeker: `Found the truth ${s.bluffTruths} time${s.bluffTruths === 1 ? '' : 's'}`,
       picasso: `${s.doodleVotes} favourite vote${s.doodleVotes === 1 ? '' : 's'}`,
       terribleArtist: `${s.doodleVotes} vote${s.doodleVotes === 1 ? '' : 's'}. Art is subjective.`,
+      sharpshooter: `Closest ${s.bpClosest} time${s.bpClosest === 1 ? '' : 's'}`,
       pokerFace: `Caught only ${s.ccCaught} of ${s.ccCaught + s.ccFooled} times`,
     }[b.id];
     awards.push({ id: b.id, name: b.name, icon: b.icon, desc: b.desc, winners: [holder], detail, badge: true });
@@ -698,12 +701,16 @@ function viewFor(room, pid) {
   const waiting = inPlay ? game.waiting(cur.ctx) : (room.phase === 'wager' ? Object.fromEntries(room.wagerIds.map(id => [id, room.wagers[id] != null])) : null);
   const inRound = id => !!(cur && cur.participants.includes(id)) || (room.phase === 'wager' && room.wagerIds.includes(id));
 
+  // only counts go to the screens: naming who is still thinking gives away whose card or drawing is up
+  const flags = waiting ? Object.values(waiting) : [];
+  const progress = flags.length ? { done: flags.filter(Boolean).length, total: flags.length } : null;
+
   const players = room.order.map(id => {
     const p = room.players.get(id);
     const col = COLOR[p.color] || C.COLORS[0];
     return {
       id, name: p.name, real: p.real || '', avatar: p.avatar, color: col.hex, colorId: col.id, score: p.score, connected: p.connected,
-      inRound: inRound(id), done: waiting && id in waiting ? waiting[id] : null, badges: badgesOf(room, id),
+      inRound: inRound(id), badges: badgesOf(room, id),
     };
   });
   const t = room.t;
@@ -713,7 +720,7 @@ function viewFor(room, pid) {
     t: 'state', code: room.code, phase: room.phase, you: pid || null, dealerId: room.dealerId,
     settings: settingsView(room.settings), round: room.round, rounds: room.settings.rounds, gameKey: room.gameKey,
     minPlayers: C.MIN_PLAYERS, maxPlayers: C.MAX_PLAYERS, paused: room.paused,
-    players, msLeft, totalMs: t.fn ? t.total : null, step: room.step || 0,
+    players, progress, msLeft, totalMs: t.fn ? t.total : null, step: room.step || 0,
     inRound: pid ? inRound(pid) : false,
   };
   if (cur && room.phase !== 'scores') {

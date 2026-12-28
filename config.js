@@ -10,6 +10,13 @@ module.exports = {
   GUESS_MS: num(env.GUESS_MS, 30000),     // guess one card / one drawing
   VOTE_MS: num(env.VOTE_MS, 30000),       // vote in Bluff Club, Doodle favourites, Showdown
   REVEAL_MS: num(env.REVEAL_MS, 9000),    // each reveal
+  // Card Culprit has its own, slower timers: there is more to read and think about
+  CC_ANSWER_MS: num(env.CC_ANSWER_MS, 120000),
+  CC_GUESS_MS: num(env.CC_GUESS_MS, 45000),
+  CC_REVEAL_MS: num(env.CC_REVEAL_MS, 12000),
+  BP_GUESS_MS: num(env.BP_GUESS_MS, 40000),   // Ballpark: type a number
+  BP_BET_MS: num(env.BP_BET_MS, 40000),       // Ballpark: place chips
+  BP_REVEAL_MS: num(env.BP_REVEAL_MS, 12000),
   SCORES_MS: num(env.SCORES_MS, 25000),   // leaderboard between rounds
   INTRO_MS: num(env.INTRO_MS, 5000),      // round intro (twist card flip)
   WAGER_MS: num(env.WAGER_MS, 30000),     // Final Wager
