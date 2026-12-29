@@ -4,7 +4,7 @@ A phone party game hub for 3 to 8 players. One laptop runs the game; everyone
 plays on their own phone's web browser (iPhone or Android). No app, no
 accounts, no internet needed (just the same Wi-Fi or a phone hotspot).
 
-Four games ("branches") share one table, one leaderboard and one finale:
+Five games ("branches") share one table, one leaderboard and one finale:
   CARD CULPRIT  - answer a question, then guess who wrote each anonymous answer.
   BLUFF CLUB    - a weird TRUE fact with a blank. Write a believable fake,
                   then find the real answer among everyone's fakes.
@@ -12,6 +12,8 @@ Four games ("branches") share one table, one leaderboard and one finale:
                   prompt each drawing was, then vote for the best.
   BALLPARK      - guess a number, then bet on whose guess is closest.
                   Over or under does not matter.
+  PRICE CHECK   - guess what an everyday item costs. Closest without going
+                  over wins.
 
 Want it online so you don't need the laptop? See HOSTING.txt.
 Want a private log of every game played (emailed to you on request)? See visitor-book/SETUP.txt.
@@ -50,7 +52,7 @@ look and score back. Players who join mid-game are dealt in next round.
 THE DEALER (the first person to join)
 -------------------------------------
 Before the game, the dealer's phone shows the setup:
-  - What to play: one game, all four in rotation, or a custom mix
+  - What to play: one game, all five in rotation, or a custom mix
     (in a mix each round picks randomly from the games you switched on)
   - Rounds: 3, 6, 9 or 12 (the last round is always the finale)
   - Wild card twists: never, rarely, sometimes, often or every round
@@ -125,6 +127,7 @@ ADDING YOUR OWN CONTENT (open in Notepad, save, restart start.bat)
   content/facts.js     Bluff Club facts:  question with ___ | real answer
   content/doodles.js   Doodle Duel prompts, one per line
   content/ballpark.js  Ballpark questions by category:  ['Question?', 42],
+  content/prices.js    Price Check items by category:  ['Item', 24.99, 'emoji'],
 
 
 ADDING A NEW GAME LATER
@@ -140,6 +143,7 @@ Settings you can change before running "node server.js" (milliseconds):
   PORT (3000)  ANSWER_MS (90000)  GUESS_MS (30000)  VOTE_MS (30000)
   CC_ANSWER_MS (120000)  CC_GUESS_MS (45000)  CC_REVEAL_MS (12000)
   BP_GUESS_MS (40000)  BP_BET_MS (40000)  BP_REVEAL_MS (12000)
+  PC_GUESS_MS (35000)  PC_REVEAL_MS (12000)
   REVEAL_MS (9000)  SCORES_MS (10000)  INTRO_MS (5000)  WAGER_MS (30000)
   RULES (1; 0 skips the explanation before each game)
   RECAP_MS (7000)  SHOW_MS (6000)  MIN_PLAYERS (3; start.bat sets 2 for testing)

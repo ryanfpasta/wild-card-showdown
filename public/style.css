@@ -240,6 +240,7 @@ body.host { font-size: 20px; }
   --purple: #4a2a6e; --purple-dark: #331c4f;
   --teal: #12655f; --teal-dark: #0b4743;
   --rust: #9a4a1c; --rust-dark: #6e330f;
+  --navy: #1f4a7a; --navy-dark: #143454;
   --red: #e05a47;
 }
 .center { text-align: center; }
@@ -691,3 +692,20 @@ button.bp-spot:active, .bp-spot.chipped { border-color: var(--gold); }
 .host .learn-sub { font-size: 20px; }
 .tally { text-align: center; color: var(--muted); }
 .host .tally { font-size: 22px; }
+
+/* ---------- Price Check ---------- */
+.gamecard.gp-priceCheck { background: var(--navy); border-color: var(--navy-dark); }
+.gamepick.on.gp-priceCheck .gi { background: none; }
+.qcard.priceCheck { background-color: var(--navy); border-color: var(--navy-dark); }
+.howto-card.gp-priceCheck { border-color: var(--navy); box-shadow: inset 12px 0 0 var(--navy), 0 12px 30px rgba(0,0,0,.4); }
+.rulescard.gp-priceCheck, .learn.gp-priceCheck { background: var(--navy); }
+.theme-priceCheck .goal-tag, .theme-priceCheck .goal-text b { color: var(--navy); }
+.pc-emoji { font-size: 56px; line-height: 1.2; }
+.qcard.small .pc-emoji { font-size: 30px; }
+.bp-spot.pc-over { opacity: .55; }
+.bp-spot.pc-over .bp-num { text-decoration: line-through; }
+.pc-flag { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #ffb4a8; }
+.host .qcard.priceCheck { min-height: 0; padding: 12px 18px; }
+.host .qcard.priceCheck.small { font-size: 24px; padding: 8px 18px; }
+.host .pc-emoji { font-size: 52px; }
+.host .qcard.small .pc-emoji { font-size: 34px; }

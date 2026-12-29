@@ -127,7 +127,7 @@ function stats(room, id) {
   if (!room.stats[id]) {
     room.stats[id] = {
       ccCorrect: 0, ccCards: 0, ccCaught: 0, ccFooled: 0, bluffFooled: 0, bluffTruths: 0,
-      doodleDrawn: 0, doodleVotes: 0, doodleRight: 0, bpClosest: 0, biggestLoss: 0, lossWhy: '', wager: 0, leadRounds: 0,
+      doodleDrawn: 0, doodleVotes: 0, doodleRight: 0, bpClosest: 0, pcWins: 0, biggestLoss: 0, lossWhy: '', wager: 0, leadRounds: 0,
     };
   }
   return room.stats[id];
@@ -531,6 +531,7 @@ const LIVE_BADGES = [
   { id: 'picasso', name: 'Picasso', icon: '🖼️', desc: 'Most votes for their drawings', pick: r => artistBadge(r, 'max') },
   { id: 'terribleArtist', name: 'Terrible Artist', icon: '🖍️', desc: 'Fewest votes for their drawings', pick: r => artistBadge(r, 'min') },
   { id: 'sharpshooter', name: 'Sharpshooter', icon: '🏹', desc: 'Closest most often in Ballpark', pick: r => best(r, 'bpClosest', 'max', 1) },
+  { id: 'bargainHunter', name: 'Bargain Hunter', icon: '🛒', desc: 'Best at Price Check', pick: r => best(r, 'pcWins', 'max', 1) },
   { id: 'pokerFace', name: 'Poker Face', icon: '😐', desc: 'Nobody could pin them down in Card Culprit', pick: pokerFace },
 ];
 const BADGE = Object.fromEntries(LIVE_BADGES.map(b => [b.id, b]));
@@ -646,6 +647,7 @@ function buildAwards(room) {
       picasso: `${s.doodleVotes} favourite vote${s.doodleVotes === 1 ? '' : 's'}`,
       terribleArtist: `${s.doodleVotes} vote${s.doodleVotes === 1 ? '' : 's'}. Art is subjective.`,
       sharpshooter: `Closest ${s.bpClosest} time${s.bpClosest === 1 ? '' : 's'}`,
+      bargainHunter: `Won ${s.pcWins} price${s.pcWins === 1 ? '' : 's'}`,
       pokerFace: `Caught only ${s.ccCaught} of ${s.ccCaught + s.ccFooled} times`,
     }[b.id];
     awards.push({ id: b.id, name: b.name, icon: b.icon, desc: b.desc, winners: [holder], detail, badge: true });

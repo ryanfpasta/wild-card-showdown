@@ -40,4 +40,5 @@ module.exports = [
   require('./bluffClub'),
   require('./doodleDuel'),
   require('./ballpark'),
+  require('./priceCheck'),
 ];
