@@ -12,8 +12,8 @@ Five games ("branches") share one table, one leaderboard and one finale:
                   prompt each drawing was, then vote for the best.
   BALLPARK      - guess a number, then bet on whose guess is closest.
                   Over or under does not matter.
-  PRICE CHECK   - guess what an everyday item costs. Closest without going
-                  over wins.
+  PRICE CHECK   - guess what an everyday item costs. Closest price wins,
+                  over or under (CAD).
 
 Want it online so you don't need the laptop? See HOSTING.txt.
 Want a private log of every game played (emailed to you on request)? See visitor-book/SETUP.txt.

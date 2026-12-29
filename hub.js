@@ -243,6 +243,7 @@ function makeCtx(room) {
     participants: () => cur.participants.filter(id => room.players.has(id)),
     has: id => room.players.has(id),
     connected: id => { const p = room.players.get(id); return !!(p && p.connected); },
+    isDealer: id => room.dealerId === id,
     ms: base => (cur.twist === 'speed' ? Math.round(base / 2) : base),
     timer: (ms, fn) => setTimer(room, ms, () => { if (room.cur === cur && room.phase === 'play') fn(); }),
     award: (id, pts, kind) => award(room, id, pts, kind),

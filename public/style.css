@@ -702,9 +702,6 @@ button.bp-spot:active, .bp-spot.chipped { border-color: var(--gold); }
 .theme-priceCheck .goal-tag, .theme-priceCheck .goal-text b { color: var(--navy); }
 .pc-emoji { font-size: 56px; line-height: 1.2; }
 .qcard.small .pc-emoji { font-size: 30px; }
-.bp-spot.pc-over { opacity: .55; }
-.bp-spot.pc-over .bp-num { text-decoration: line-through; }
-.pc-flag { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #ffb4a8; }
 .host .qcard.priceCheck { min-height: 0; padding: 12px 18px; }
 .host .qcard.priceCheck.small { font-size: 24px; padding: 8px 18px; }
 .host .pc-emoji { font-size: 52px; }

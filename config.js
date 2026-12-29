@@ -18,7 +18,7 @@ module.exports = {
   BP_BET_MS: num(env.BP_BET_MS, 40000),       // Ballpark: place chips
   BP_REVEAL_MS: num(env.BP_REVEAL_MS, 12000),
   PC_GUESS_MS: num(env.PC_GUESS_MS, 35000),   // Price Check: type a price
-  PC_REVEAL_MS: num(env.PC_REVEAL_MS, 12000),
+  PC_REVEAL_MS: num(env.PC_REVEAL_MS, 120000), // not shown: the dealer taps Next
   SCORES_MS: num(env.SCORES_MS, 10000),   // leaderboard between rounds
   RULES: num(env.RULES, 1),               // explain each game before its first round (0 = skip)
   INTRO_MS: num(env.INTRO_MS, 5000),      // round intro (twist card flip)

@@ -23,7 +23,7 @@
 //   ctx.round, ctx.gameKey (unique per game), ctx.settings, ctx.finale
 //   ctx.duel                    null, or {contestants: [ids], audience: [ids]} for the Showdown Duel
 //   ctx.participants()          ids dealt into this round (still at the table)
-//   ctx.has(id), ctx.connected(id)
+//   ctx.has(id), ctx.connected(id), ctx.isDealer(id)
 //   ctx.ms(baseMs)              timer length after twists (Speed Round halves it)
 //   ctx.timer(ms, fn)           the one pausable/skippable phase timer
 //   ctx.award(id, pts, kind)    kind: 'correct' | 'fool' | 'vote' | 'art' | 'duel'; returns the points actually given

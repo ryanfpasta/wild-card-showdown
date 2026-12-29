@@ -13,13 +13,13 @@
   function line(s, u) {
     var g = s.game, at = 0;
     var rows = g.rows.map(function (r) {
-      if (!r.over) at++;
-      return '<div class="bp-spot' + (r.winner ? ' won' : '') + (r.over ? ' pc-over' : '') + '"><b class="bp-num">' + esc(r.label) + '</b>' +
+      if (!r.above) at++;
+      return '<div class="bp-spot' + (r.winner ? ' won' : '') + '"><b class="bp-num">' + esc(r.label) + '</b>' +
         '<span class="bp-who">' + r.authors.map(function (id) { return u.who(id); }).join(' ') + '</span>' +
-        (r.winner ? '<span class="bp-flag">WINNER</span>' : r.over ? '<span class="pc-flag">OVER</span>' : '') + '</div>';
+        (r.winner ? '<span class="bp-flag">WINNER</span>' : '') + '</div>';
     });
     rows.splice(at, 0, '<div class="bp-answer"><span>The price</span><b>' + esc(g.price) + '</b></div>');
-    var note = !g.rows.length ? 'Nobody guessed.' : !g.rows.some(function (r) { return r.winner; }) ? 'Everyone went over. No winner!' : '';
+    var note = g.rows.length ? '' : 'Nobody guessed.';
     return '<div class="bp-line">' + rows.join('') + '</div>' + (note ? '<p class="hint">' + note + '</p>' : '');
   }
 
@@ -32,24 +32,29 @@
 
   function phone(s, u) {
     var g = s.game;
-    if (g.phase !== 'guess') return item(g, true) + line(s, u) + points(s, u) + u.timer();
+    if (g.phase !== 'guess') {
+      var last = g.index + 1 >= g.total;
+      return item(g, true) + line(s, u) + points(s, u) + (g.canNext
+        ? '<button type="button" class="btn" data-a="next" data-v="' + g.index + '" data-num="1">' + (last ? 'See the scores' : 'Next item') + '</button>'
+        : '<p class="hint">Waiting for the dealer to carry on&hellip;</p>');
+    }
     var h = u.timer() + item(g);
     if (!s.inRound) return h + u.spectating() + u.waiting();
     if (g.backer) {
       if (g.myBack) return h + '<p class="hint">You backed <b>' + u.name(g.myBack) + '</b>.</p>' + u.waiting();
-      return h + '<p class="hint">Who will get closer without going over?</p>' + g.duellists.map(function (id) {
+      return h + '<p class="hint">Who will get closer?</p>' + g.duellists.map(function (id) {
         return '<button type="button" class="btn secondary" data-a="back" data-v="' + id + '">' + u.name(id) + '</button>';
       }).join('') + u.waiting();
     }
     if (g.myGuess !== null) return h + '<div class="card acard"><span class="corner">Your price</span><b>' + esc(g.myGuess) + '</b><div><span class="stamp">LOCKED IN</span></div></div>' + u.waiting();
-    return h + '<div class="card acard"><span class="corner">Your price in $</span>' +
+    return h + '<div class="card acard"><span class="corner">Your price in CA$</span>' +
       '<input type="text" id="pcnum" inputmode="decimal" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="0.00"></div>' +
       '<button class="btn" id="submitPrice">Lock it in</button>' + u.waiting();
   }
 
   function host(s, u) {
     var g = s.game;
-    if (g.phase === 'guess') return '<div class="host-status">What does it cost? Don\'t go over!</div>' + u.timer() + item(g) + u.waiting();
+    if (g.phase === 'guess') return '<div class="host-status">What does it cost, in Canadian dollars?</div>' + u.timer() + item(g) + u.waiting();
     return item(g, true) + line(s, u) + points(s, u);
   }
 
@@ -79,8 +84,8 @@
   function goal(s) {
     var g = s.game, duel = s.cur.showdown, role = s.cur.role;
     if (g.phase !== 'guess') return '';   // no banner at the reveal, to leave room for the guesses
-    if (duel && role !== 'contestant') return 'Back the duellist who will get <b>closer without going over</b>. Right: <b>+50</b>.';
-    return 'Get <b>close</b>, but <b>don\'t go over</b>. ' + (duel ? 'Closer: <b>+' + WCS.meta.duelPts * 2 + '</b>.' : 'Closest: <b>+100</b>, within 5%: <b>+100 more</b>.');
+    if (duel && role !== 'contestant') return 'Back the duellist who will get <b>closer</b>. Right: <b>+50</b>.';
+    return 'Guess in <b>Canadian dollars</b>. ' + (duel ? 'Closer: <b>+' + WCS.meta.duelPts * 2 + '</b>.' : 'Closest: <b>+100</b>, within 5%: <b>+100 more</b>.');
   }
 
   WCS.register('priceCheck', { goal: goal, phone: phone, host: host, keep: keep, after: after, cue: cue });
