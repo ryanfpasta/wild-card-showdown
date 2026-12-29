@@ -917,9 +917,15 @@ function handle(ws, m) {
     }
     const same = [...room.players.values()].find(p => p.name.toLowerCase() === name.toLowerCase());
     if (same) {
-      if (same.connected) return send(ws, { t: 'error', code: 'join', msg: 'Someone at this table already has that name.' });
+      if (same.connected) return send(ws, { t: 'error', code: 'join', msg: 'Someone at this table already has that name. If that was you, wait half a minute and try again.' });
       same.real = real;
       return attach(ws, room, same); // reclaim a dropped seat (e.g. the phone lost its storage)
+    }
+    // coming back under a new character name: the real name finds the old seat, so nobody is counted twice
+    const away = [...room.players.values()].filter(p => !p.connected && (p.real || '').toLowerCase() === real.toLowerCase());
+    if (away.length === 1) {
+      attach(ws, room, away[0]);
+      return send(ws, { t: 'error', msg: `Welcome back! You have your old seat and points as ${away[0].name}.` });
     }
     if (room.players.size >= C.MAX_PLAYERS) return send(ws, { t: 'error', code: 'join', msg: `This table is full (${C.MAX_PLAYERS} players).` });
     const look = lookFrom(room, m, null);
@@ -1054,6 +1060,12 @@ function handle(ws, m) {
         broadcast(room);
         recheck(room);
       }
+      break;
+    case 'kickAway':   // the dealer clears every seat whose phone has gone
+      if (!isDealer) break;
+      for (const id of room.order.filter(x => !room.players.get(x).connected)) removePlayer(room, id);
+      broadcast(room);
+      recheck(room);
       break;
     case 'leave':
       if (room.phase === 'lobby') {

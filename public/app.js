@@ -280,8 +280,8 @@
     var status = '';
     if (peek && peek.code === form.code && form.code.length === 4) {
       if (!peek.ok) status = '<p class="hint warn">No table with that code yet. Check the big screen.</p>';
-      else if (peek.full) status = '<p class="hint warn">That table is full.</p>';
-      else if (peek.phase !== 'lobby') status = '<p class="hint">A game is on. You\'ll be dealt in at the next round.</p>';
+      else if (peek.full) status = '<p class="hint warn">That table is full. Coming back? Use the same real name to get your seat.</p>';
+      else if (peek.phase !== 'lobby') status = '<p class="hint">A game is on. New players are dealt in at the next round. Coming back? Use the same real name to keep your points.</p>';
     }
     return '<h1 class="logo">Wild Card <span>Showdown</span></h1>' +
       '<p class="tagline">Five games. One table. Nobody\'s safe.</p>' +
@@ -308,6 +308,12 @@
         (p.id === state.dealerId ? '<span class="crown">DEALER</span>' : '') +
         (!p.connected ? ' <span class="tag">away</span>' : '') + '</span>' + btn + '</li>';
     }).join('') + '</ul>';
+  }
+
+  function awayCount() { return state.players.filter(function (p) { return !p.connected; }).length; }
+  function awayButton(attr) {
+    var n = awayCount();
+    return n ? '<button type="button" class="btn secondary" ' + attr + '>Remove ' + n + ' away player' + (n > 1 ? 's' : '') + '</button>' : '';
   }
 
   function seg(name, options, value, disabled) {
@@ -355,7 +361,7 @@
         '<p class="hint">' + (need ? 'Waiting for ' + need + ' more player' + (need > 1 ? 's' : '') + '&hellip;' : 'Waiting for ' + u().name(state.dealerId) + ' to deal&hellip;') + '</p>';
     }
     return topbar(state.players.length + ' / ' + state.maxPlayers + ' players') +
-      '<h2>At the table</h2>' + playerRows({ edit: true, manage: true }) + controls +
+      '<h2>At the table</h2>' + playerRows({ edit: true, manage: true }) + (isDealer() ? awayButton('id="kickAwayBtn"') : '') + controls +
       '<button class="linkbtn" id="leaveBtn">Leave table</button>';
   }
 
@@ -508,7 +514,8 @@
       '<button class="btn" data-dealer="' + (paused ? 'resume' : 'pause') + '">' + (paused ? '▶ Resume' : '⏸ Pause') + '</button>' +
       '<button class="btn secondary" data-dealer="skip">⏭ Skip ahead</button>' +
       (state.phase === 'intro' || state.phase === 'play' ? '<button class="btn secondary" data-dealer="skipRound">⏩ Skip the rest of this round</button>' : '') +
-      '<label>Players</label>' + playerRows({ manage: true }) +
+      '<label>Players: ' + (state.players.length - awayCount()) + ' here' + (awayCount() ? ', ' + awayCount() + ' away' : '') + '</label>' + playerRows({ manage: true }) +
+      awayButton('data-dealer="kickAway"') +
       '<button class="btn danger" data-dealer="endGame">End the game now</button>');
     sheetEl.dataset.kind = 'dealer';
   }
@@ -636,6 +643,7 @@
     if (t.id === 'readyBtn') return sendMsg({ t: 'ready' });
     if (t.id === 'learnNextBtn') return sendMsg({ t: 'learnNext', step: state.step });
     if (t.id === 'resumeBtn') return sendMsg({ t: 'resume' });
+    if (t.id === 'kickAwayBtn') return sendMsg({ t: 'kickAway' });
     if (t.dataset.look) return openLookSheet(false);
     if (t.dataset.manage) return openManage(t.dataset.manage);
     if (t.dataset.set) {
