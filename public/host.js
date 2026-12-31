@@ -189,7 +189,7 @@
     var sorted = s.players.slice().sort(function (a, b) { return b.score - a.score; });
     return '<div class="winner"><div class="wname">👑 ' + w.map(function (p) { return WCS.pname(p); }).join(' &amp; ') + (w.length > 1 ? ' share the crown!' : ' wins!') + '</div></div>' +
       WCS.podium(uu) + '<div class="host-split"><ul class="players">' + sorted.map(function (p, i) {
-        return '<li><span class="rank">' + (i + 1) + '</span>' + WCS.avatar(p) + '<span class="pname">' + WCS.pname(p) + '</span><span class="score">' + p.score + '</span></li>';
+        return '<li><span class="rank">' + (1 + sorted.filter(function (o) { return o.score > p.score; }).length) + '</span>' + WCS.avatar(p) + '<span class="pname">' + WCS.pname(p) + '</span><span class="score">' + p.score + '</span></li>';
       }).join('') + '</ul>' + (awards ? '<ul class="events">' + awards + '</ul>' : '') + '</div>' +
       '<p class="host-status">The dealer can tap "Play again" on their phone.</p>';
   }
@@ -210,6 +210,7 @@
       if (s.phase === 'lobby' && !tv.innerHTML) tv.innerHTML = WCS.tvTipHtml(info && info.online);
       if (s.phase === 'intro') WCS.runFlips(main, 700);
       if (s.phase === 'recap') WCS.runFlips(main, 1900);
+      if (s.phase === 'play') WCS.runFlips(main, 600);
       if (s.phase === 'scores') {
         WCS.animateBoard(main, 1700);
         setTimeout(function () {

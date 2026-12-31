@@ -28,7 +28,7 @@
 //   ctx.timer(ms, fn)           the one pausable/skippable phase timer
 //   ctx.award(id, pts, kind)    kind: 'correct' | 'fool' | 'vote' | 'art' | 'duel'; returns the points actually given
 //   ctx.stat(id, key, n)        add to a badge statistic
-//   ctx.pick(key, list)         a random item not used yet at this table
+//   ctx.pick(key, list)         a random item not played yet on this server
 //   ctx.update()                send fresh state to every screen
 //   ctx.error(pid, msg, code)   show a message on one phone
 //   ctx.done()                  round over -> leaderboard

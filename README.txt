@@ -10,7 +10,7 @@ Five games ("branches") share one table, one leaderboard and one finale:
                   then find the real answer among everyone's fakes.
   DOODLE DUEL   - draw your secret silly prompt with a finger, guess which
                   prompt each drawing was, then vote for the best.
-  BALLPARK      - guess a number, then bet on whose guess is closest.
+  BALLPARK      - guess a number. The closest guess wins.
                   Over or under does not matter.
   PRICE CHECK   - guess what an everyday item costs. Closest price wins,
                   over or under (CAD).
@@ -98,8 +98,8 @@ Scoring:
                 (if your "fake" is the real answer, it asks you to try again)
   Doodle Duel   +100 per favourite vote; in the guessing round +100 for the
                 right prompt and +50 to the artist per correct guess
-  Ballpark      +100 for the closest guess (+100 more if exact), +50 for each
-                of your two chips on the closest guess. Three questions a
+  Ballpark      +100 for the closest guess (+100 more if exact).
+                Three questions a
                 round, each from a different category
 
 
@@ -142,7 +142,7 @@ FOR TINKERING
 Settings you can change before running "node server.js" (milliseconds):
   PORT (3000)  ANSWER_MS (90000)  GUESS_MS (30000)  VOTE_MS (30000)
   CC_ANSWER_MS (120000)  CC_GUESS_MS (45000)  CC_REVEAL_MS (12000)
-  BP_GUESS_MS (40000)  BP_BET_MS (40000)  BP_REVEAL_MS (12000)
+  BP_GUESS_MS (40000)  BP_REVEAL_MS (120000)
   PC_GUESS_MS (35000)  PC_REVEAL_MS (12000)
   REVEAL_MS (9000)  SCORES_MS (10000)  INTRO_MS (5000)  WAGER_MS (30000)
   RULES (1; 0 skips the explanation before each game)

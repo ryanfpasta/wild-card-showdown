@@ -81,8 +81,8 @@
       return;
     }
     if (m.t === 'state') {
-      state = m;
       if (!state || state.gameKey !== m.gameKey) wagerPick = null;
+      state = m;
       WCS.checkNewGame(m);
       WCS.lastState = m;
       WCS.setClock(m);
@@ -473,7 +473,7 @@
       '<div class="winner"><div class="wname">👑 ' + winners.map(function (p) { return WCS.pname(p); }).join(' &amp; ') + '</div><div>' + (winners.length > 1 ? 'share the crown!' : 'wins Wild Card Showdown!') + (iWon ? ' Well played.' : '') + '</div></div>' +
       WCS.podium(uu) +
       '<ul class="players">' + sorted.map(function (p, i) {
-        return '<li class="' + (p.id === state.you ? 'me' : '') + '"><span class="rank">' + (i + 1) + '</span>' + WCS.avatar(p) + '<span class="pname">' + WCS.pname(p) + '</span><span class="score">' + p.score + '</span></li>';
+        return '<li class="' + (p.id === state.you ? 'me' : '') + '"><span class="rank">' + (1 + sorted.filter(function (o) { return o.score > p.score; }).length) + '</span>' + WCS.avatar(p) + '<span class="pname">' + WCS.pname(p) + '</span><span class="score">' + p.score + '</span></li>';
       }).join('') + '</ul>' +
       (awards ? '<h3>Awards</h3><ul class="events">' + awards + '</ul>' : '') +
       (isDealer() ? '<button class="btn" id="againBtn">Play again</button>' : '<p class="hint">Waiting for ' + uu.name(state.dealerId) + ' to start another game&hellip;</p>');
@@ -610,6 +610,7 @@
     }
     if (state && state.phase === 'intro') WCS.runFlips(root, 700);
     if (state && state.phase === 'recap') WCS.runFlips(root, 1900);
+    if (state && state.phase === 'play') WCS.runFlips(root, 600);
     if (state && state.phase === 'scores') {
       WCS.animateBoard(root, 1700);
       setTimeout(function () {

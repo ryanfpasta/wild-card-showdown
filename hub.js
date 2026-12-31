@@ -5,6 +5,8 @@
 // The games themselves live in games/ and only see the small ctx API described in games/index.js.
 
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const C = require('./config');
 const GAMES = require('./games');
 const randomName = require('./content/names');
@@ -53,7 +55,7 @@ function createRoom(isDefault) {
     players: new Map(), order: [], hosts: new Set(), dealerId: null,
     settings: defaultSettings(),
     phase: 'lobby', round: 0, cur: null, gameKey: '',
-    used: {}, rotation: [], lastGame: null, lastTwist: null,
+    rotation: [], lastGame: null, lastTwist: null,
     t: { h: null, fn: null, deadline: null, remaining: null, total: 0 }, paused: false,
     stats: {}, history: [], badges: {}, board: null,
     wagers: {}, wagerIds: [], recap: null,
@@ -256,12 +258,35 @@ function makeCtx(room) {
   return ctx;
 }
 
+// Which questions, prompts and items have been played. Shared by every table and saved to a file
+// (where the host keeps its disk), so a new table or a restart does not start the deck over.
+// Items are remembered by their text, so adding to a deck does not confuse the memory.
+const HISTORY_FILE = process.env.HISTORY_FILE === undefined
+  ? path.join(__dirname, 'played.json') : process.env.HISTORY_FILE;
+const played = new Map();
+if (HISTORY_FILE) {
+  try {
+    for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8')))) played.set(k, new Set(v));
+  } catch (e) { /* first run, or an unreadable file: start fresh */ }
+}
+
+function savePlayed() {
+  if (!HISTORY_FILE) return;
+  const out = {};
+  for (const [k, v] of played) out[k] = [...v];
+  // written whole, then swapped in, so a restart can never read half a file
+  try { fs.writeFileSync(HISTORY_FILE + '.tmp', JSON.stringify(out)); fs.renameSync(HISTORY_FILE + '.tmp', HISTORY_FILE); } catch (e) { /* read-only disk: memory only */ }
+}
+
 function pickFrom(room, key, list) {
-  const used = room.used[key] || (room.used[key] = new Set());
-  if (used.size >= list.length) used.clear();
-  let i;
-  do { i = rand(list.length); } while (used.has(i));
-  used.add(i);
+  const used = played.get(key) || new Set();
+  played.set(key, used);
+  const ids = list.map(x => JSON.stringify(x));
+  let fresh = ids.map((id, n) => n).filter(n => !used.has(ids[n]));
+  if (!fresh.length) { used.clear(); fresh = ids.map((id, n) => n); }
+  const i = fresh[rand(fresh.length)];
+  used.add(ids[i]);
+  savePlayed();
   return list[i];
 }
 
@@ -493,6 +518,8 @@ function checkWagers(room) {
 function resolveWagers(room) {
   const cur = room.cur;
   const ids = cur.participants.filter(id => room.players.has(id));
+  // the dealer skipped the round before anyone could score: every bet is handed back
+  if (cur.skipped && !ids.some(id => cur.roundPoints[id])) return;
   const need = Math.ceil(ids.length / 2);
   for (const id of ids) {
     const w = room.wagers[id] || 0;
@@ -816,8 +843,10 @@ function sendDrawings(room, ws, pid) {
   const d = game.drawings(cur.ctx, pid);
   if (!ws.sentDrawings) ws.sentDrawings = new Set();
   for (const id of Object.keys(d)) {
-    if (ws.sentDrawings.has(id)) continue;
-    ws.sentDrawings.add(id);
+    // keyed on the contents too: the artist is first sent their drawing while it is still blank
+    const key = id + ':' + d[id].length + ':' + d[id].reduce((n, s) => n + s.p.length, 0);
+    if (ws.sentDrawings.has(key)) continue;
+    ws.sentDrawings.add(key);
     send(ws, { t: 'drawing', id, strokes: d[id] });
   }
 }
@@ -1028,7 +1057,7 @@ function handle(ws, m) {
     case 'skipRound':
       if (!isDealer || (m.step != null && m.step !== room.step)) break;
       room.paused = false;
-      if (room.phase === 'intro' || room.phase === 'play') endRound(room);
+      if (room.phase === 'intro' || room.phase === 'play') { room.cur.skipped = true; endRound(room); }
       else if (room.t.fn) fire(room);
       break;
     case 'endGame':

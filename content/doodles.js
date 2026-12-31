@@ -145,4 +145,148 @@ a hamster wheel powering a city
 a crowd doing the wave
 a porcupine trying to hug
 a dog on a lie detector test
+a moose driving a snowplow
+a beaver running a hardware store
+a goose chasing a mail carrier
+a raccoon doing the dishes
+an igloo with a swimming pool
+a hockey player ice fishing
+a maple syrup waterfall
+a canoe full of squirrels
+a bear borrowing a lawn mower
+a cat stuck in a cereal box
+a dog on a surfboard
+a penguin selling ice cream
+a giraffe on an escalator
+an elephant in a bubble bath
+a hippo jumping on a bed
+a frog with an umbrella
+a snail winning a marathon
+a whale in a swimming pool
+a shark brushing its teeth
+a crab directing traffic
+a mouse on a flying carpet
+a pig flying a kite
+a cow jumping on a trampoline
+a horse on roller blades
+a sheep with a perm
+a chicken lifting weights
+a turkey hiding before dinner
+an owl reading a bedtime story
+a bat taking a shower
+a fox in pyjamas
+a wolf knitting a scarf
+a lion scared of a kitten
+a tiger in a teacup
+a monkey cutting hair
+a parrot on a phone call
+a flamingo doing the splits
+a kangaroo boxing a pillow
+a koala drinking coffee
+a panda stuck in a slide
+an ostrich playing basketball
+a peacock taking a selfie
+a swan in a traffic jam
+a lobster playing the accordion
+a squid juggling eggs
+a jellyfish wearing a hat
+a robot making pancakes
+an alien at a petting zoo
+a ghost on a bicycle
+a vampire sunbathing
+a mummy at the laundromat
+a zombie doing yoga
+a witch with a broken broom
+a wizard losing a card game
+a knight afraid of a butterfly
+a pirate with a pet goldfish
+a ninja delivering pizza
+a cowboy at a tea party
+a viking on a scooter
+a caveman using a tablet
+a mermaid in a bathtub
+a unicorn at the dentist
+a dragon blowing out birthday candles
+a dinosaur in a supermarket
+a yeti on a beach
+a snowman eating soup
+a scarecrow falling in love
+a gingerbread man at the gym
+a teapot with a temper
+a toaster on holiday
+a sock looking for its partner
+an umbrella in a windstorm
+a pencil afraid of the sharpener
+an alarm clock sleeping in
+a shopping cart making a getaway
+a traffic cone's birthday
+a cactus at a balloon shop
+a tree getting a haircut
+a mushroom house with a garage
+a pumpkin driving a car
+a lemon making a sour face
+a tomato blushing
+an onion making a chef cry
+a pickle in a tuxedo
+a taco on a skateboard
+a donut running from a dog
+a cupcake with a secret
+a slice of bread getting a tan
+an egg on a tightrope
+a popsicle in a desert
+a marshmallow at a campfire, very worried
+a sun wearing a scarf
+a cloud taking a nap
+a rainbow with one colour missing
+a planet with a stomach ache
+a rocket with stage fright
+a submarine in a bathtub
+a hot air balloon over a volcano
+a train waiting for a duck family
+a tractor in a parade
+a lifeguard who cannot swim
+a chef on fire alarm duty
+a dentist pulling a giant tooth
+a barber with no scissors
+a magician whose rabbit quit
+a clown at a job interview
+a mail carrier in a blizzard
+a firefighter rescuing a teddy bear
+a plumber inside a huge pipe
+a painter who painted himself into a corner
+a gardener fighting a giant weed
+a photographer of a very shy ghost
+a family of ducks on a road trip
+a very long queue for one tiny kiosk
+a birthday party on the moon
+a wedding between a fork and a spoon
+a picnic invaded by ants
+a sleepover in a museum
+a snowball fight in summer
+the last slice of pizza
+a haunted vending machine
+a treehouse with an elevator
+a sandcastle with a security guard
+a lost glove's adventure
+a very dramatic goldfish
+a kite that caught a child
+a dog walking five cats
+a cat directing an orchestra
+a bear on a unicycle
+a gorilla painting its nails
+a rhino in a china shop
+a camel with skis
+a seal balancing a teacup
+a bee allergic to flowers
+an ant at the gym
+a spider on a telephone
+a worm on a fishing trip, unhappy
+a hedgehog getting a massage
+a sloth late for work
+a turtle with a sports car
+a hamster astronaut
+a skunk at a perfume counter
+a porcupine in a waterbed store
+an octopus changing a diaper
+a duck with a snorkel
 `.split(/\r?\n/).map(s => s.trim()).filter(Boolean);

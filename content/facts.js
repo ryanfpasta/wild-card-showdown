@@ -181,6 +181,77 @@ Some shiny candies are glazed with a resin made by ___. | insects | bugs | lac b
 Cows make more milk when they listen to ___. | slow music | calm music | relaxing music
 In 1980 a Las Vegas hospital suspended staff for betting on ___. | when patients would die | patient deaths | patients dying
 Hippos make their own ___ sunscreen. | red | pink | reddish
+A group of crows is called a ___. | murder
+A group of lions is called a ___. | pride
+A group of rhinos is called a ___. | crash
+A group of ravens is called an ___. | unkindness | conspiracy
+A baby kangaroo is called a ___. | joey
+A baby swan is called a ___. | cygnet
+A baby hedgehog is called a ___. | hoglet
+A male honey bee is called a ___. | drone
+A platypus has no ___. | stomach
+Sharks existed before ___ did. | trees
+Honey kept sealed can last for thousands of years without going ___. | bad | off | spoiled
+Octopuses have ___ coloured blood. | blue
+A blue whale's heart is about the size of a small ___. | car
+An adult elephant is physically unable to ___. | jump
+Hummingbirds are the only birds that can fly ___. | backwards | backward
+Flamingos get their pink colour from their ___. | food | diet | shrimp | algae
+An adult human has fewer ___ than a newborn baby. | bones
+The hardest substance in the human body is tooth ___. | enamel
+The smallest bone in your body is in your ___. | ear
+The largest organ of the human body is the ___. | skin
+The little groove between your nose and upper lip is called the ___. | philtrum
+The space between your eyebrows is called the ___. | glabella
+A sneeze can also be called a ___. | sternutation
+Brain freeze is officially called sphenopalatine ___. | ganglioneuralgia
+The wire cage over a champagne cork is called a ___. | muselet
+The metal band that holds an eraser on a pencil is called a ___. | ferrule
+The smell of freshly cut grass is a plant's ___ signal. | distress | alarm
+Apples float because about a quarter of them is ___. | air
+Cucumbers are about 95 percent ___. | water
+Vanilla comes from a type of ___. | orchid
+Cashews grow on the bottom of a ___. | cashew apple | fruit | apple
+Nutmeg and ___ come from the same tree. | mace
+The holes in Swiss cheese are called ___. | eyes
+Chocolate was once served mainly as a ___. | drink | beverage
+The sandwich is named after the Earl of ___. | Sandwich
+Caesar salad was invented in ___. | Mexico | tijuana
+Hawaiian pizza was invented in ___. | Canada
+Basketball's first hoops were ___ baskets. | peach
+Canada's official winter sport is ___. | ice hockey | hockey
+Canada's official summer sport is ___. | lacrosse
+Basketball was invented by a ___ named James Naismith. | Canadian
+The Winnie-the-Pooh bear was named after the city of ___. | Winnipeg
+Canada's national animal is the ___. | beaver
+The town of Dildo is found in the Canadian province of ___. | Newfoundland | newfoundland and labrador
+St. Paul, Alberta, built the world's first landing pad for ___. | UFOs | ufo | flying saucers | aliens
+Canada keeps a strategic reserve of ___. | maple syrup
+Churchill, Manitoba, is famous for its visiting ___. | polar bears | polar bear
+The snowmobile was developed by a Quebec inventor named ___. | Bombardier | joseph-armand bombardier
+Insulin was discovered in the city of ___. | Toronto
+The Statue of Liberty was a gift from ___. | France
+Big Ben is actually the name of the ___. | bell
+Australia is wider than the ___. | Moon
+The capital of Australia is ___. | Canberra
+Istanbul was once called Byzantium and then ___. | Constantinople
+The smallest country in the world is ___. | Vatican City | vatican
+The only flag of a country that is not a rectangle or square belongs to ___. | Nepal
+A day on Mercury lasts longer than its ___. | year
+Footprints on the Moon could last millions of years because there is no ___. | wind | atmosphere | air | weather
+The Sun is actually the colour ___. | white
+Neutron star material is so dense that a teaspoon would weigh billions of ___. | tons | tonnes
+The first animal to orbit the Earth was a ___ named Laika. | dog
+The first animals sent into space were ___. | fruit flies | flies
+The Olympic Games once awarded medals for ___. | art | painting | poetry
+The Eiffel Tower was originally meant to stand for only ___ years. | 20 | twenty
+The Leaning Tower of Pisa began leaning because of soft ___. | soil | ground
+The first video uploaded to YouTube was filmed at a ___. | zoo
+The first emoticons were proposed to mark ___ on a computer message board. | jokes
+The computer mouse's first prototype was made of ___. | wood
+LEGO's name comes from Danish words meaning ___. | play well
+The inventor of the telephone suggested answering it with ___. | ahoy
+The country with the world's longest coastline is ___. | Canada
 `.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => {
   const parts = line.split('|').map(s => s.trim()).filter(Boolean);
   return { q: parts[0], a: parts[1], alts: parts.slice(1) };

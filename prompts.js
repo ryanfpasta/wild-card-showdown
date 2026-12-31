@@ -221,4 +221,103 @@ A word that should exist but doesn't:
 If I could master any instrument overnight:
 My worst attempt at being romantic:
 The best thing to say when you've forgotten someone's name:
+The worst thing to hear from your mechanic:
+The weirdest thing in my fridge right now:
+My most embarrassing autocorrect moment:
+The worst possible name for a pet snake:
+If I had to teach a class, it would be on...
+The most ridiculous thing I've ever cried about:
+My foolproof method for falling asleep:
+The thing I'd never lend to anyone:
+The worst thing to say on a first day at work:
+The hill my parents are prepared to die on:
+If I were a weather forecast today:
+The thing I always pretend not to see:
+My most dramatic overreaction:
+A skill that should be an Olympic sport:
+The worst possible thing to put on a birthday cake:
+My secret recipe's secret ingredient:
+The thing I'd do with a spare hour every day:
+The most ridiculous rule at a place I've worked:
+If I could ban one word:
+The worst time I got the giggles:
+My plan if I were locked in a shopping mall overnight:
+The animal I'd most like as a sidekick:
+The strangest thing a neighbour has ever done:
+My most questionable life hack:
+The worst thing to yell on a roller coaster:
+The thing I'm convinced my phone is doing behind my back:
+A holiday that should exist:
+The worst souvenir money can buy:
+If I wrote a self-help book, it would be called...
+The most cowardly thing I've ever done:
+My go-to move when I forget why I walked into a room:
+The thing I'd do if I were mayor for a day:
+The worst possible thing to hear in a lift:
+My bucket-list item that makes no sense:
+The smell that would make me move house:
+The most overhyped gadget:
+If my car could talk, it would say...
+The thing that always breaks right after the warranty ends:
+My worst gardening story:
+The most awkward thing to happen at a family dinner:
+A band name I'd use if I started one tonight:
+The thing I'd hide in the walls for future owners to find:
+The worst possible prize in a raffle:
+If I could only wear one outfit forever:
+The weirdest thing I've ever collected:
+My most heroic moment (slightly exaggerated):
+The thing I'd complain to the manager about, if I dared:
+The worst thing to say while cutting someone's hair:
+If I were a sandwich, I'd be filled with...
+The most suspicious noise a house can make at night:
+My worst attempt at DIY:
+The thing I'd tell a time traveller from 1900 first:
+The least romantic gift imaginable:
+My tactic for winning any argument:
+The thing I'm secretly very proud of:
+What I really do when I say I'm "on my way":
+The worst theme park ride idea:
+The chore I'm weirdly good at:
+If I had my own holiday, people would have to...
+The worst slogan for an airline:
+The most useless thing in my junk drawer:
+My most memorable power cut:
+The thing I'd put on a billboard:
+The worst thing to find in a hotel room:
+The way I'd spend a snow day:
+The job I'd be fired from fastest:
+If I could talk to one kind of animal:
+The thing I judge people for, just a little:
+My go-to order at a drive-through:
+The most ridiculous fashion item I've owned:
+The worst thing to say when meeting your partner's parents:
+A sport I'd invent:
+The food I'd fight someone for:
+The thing I would do if nobody could remember it tomorrow:
+My worst sleepover memory:
+The last thing I want to hear from a pilot's intercom:
+If I were a kitchen appliance:
+The thing I keep "just in case":
+The most bizarre thing I've overheard:
+The worst possible hold music:
+My secret to looking busy:
+The rule I'd add to every board game:
+The most painful thing to step on:
+The thing I'd most like to see banned at weddings:
+If I could relive one day just for fun:
+The worst thing to discover halfway through a road trip:
+My most unreasonable opinion:
+The name of my imaginary pub or cafe:
+The thing that takes me far longer than it should:
+The best prank I've ever seen:
+The worst possible thing to inherit:
+What my autocorrect thinks I talk about most:
+The excuse I'd give an alien for the state of my house:
+The most overrated flavour:
+My worst school photo, described:
+The thing I'd never admit to my dentist:
+If I had a warning label, it would say...
+The one thing that always makes me laugh:
+The worst advice to give a new parent:
 `.split(/\r?\n/).map(s => s.trim()).filter(Boolean);

@@ -239,7 +239,8 @@
     var key = (s && s.gameKey) || '';
     if (key === WCS.gameKey) return;
     WCS.gameKey = key;
-    WCS.drawings = {};
+    // keep this game's drawings: after a page reload they arrive just before the first state does
+    for (var d in WCS.drawings) if (!key || d.indexOf(key + '-') !== 0) delete WCS.drawings[d];
     for (var id in WCS.games) if (WCS.games[id].reset) WCS.games[id].reset();
   };
 

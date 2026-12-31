@@ -536,7 +536,7 @@ button.doodle-frame:active, button.doodle-frame.picked { border-color: var(--gol
 .host-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center; }
 .host .doodle-frame.host-big { max-width: 560px; margin: 0 auto; }
 .host .doodle-frame.host-big .caption { font-family: var(--serif); font-size: 30px; }
-.host .gallery { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.host .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .host .option { font-size: 26px; min-height: 64px; }
 .host .bopt .btext { font-size: 30px; }
 .host .bopt .bwho, .host .bopt .bpick, .host .bopt .bpts { font-size: 18px; }
@@ -660,11 +660,9 @@ button.doodle-frame:active, button.doodle-frame.picked { border-color: var(--gol
 .bp-line { display: flex; flex-direction: column; gap: 8px; }
 .bp-spot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 2px solid transparent; background: rgba(0,0,0,.24); color: var(--text); font: inherit; text-align: left; }
 button.bp-spot { cursor: pointer; touch-action: manipulation; }
-button.bp-spot:active, .bp-spot.chipped { border-color: var(--gold); }
 .bp-spot.won { background: #e8f6df; color: var(--ink); box-shadow: 0 0 0 4px #2e9e5b; }
 .bp-num { font-family: var(--serif); font-size: 24px; min-width: 80px; }
 .bp-who { display: flex; flex-wrap: wrap; gap: 4px 10px; flex: 1; }
-.bp-chips { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; }
 .bp-flag { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #1f7a45; }
 .bp-answer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--gold); color: var(--ink); }
 .bp-answer b { font-family: var(--serif); font-size: 30px; }

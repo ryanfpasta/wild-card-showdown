@@ -285,5 +285,6 @@ module.exports = {
     ],
   },
   duelRule: 'Both draw the same prompt. The audience votes for the best drawing.',
+  noReverse: true,   // there is nobody to fool, so Reverse Scoring would only halve the guess points
   start, message, view, waiting, check, drawings,
 };

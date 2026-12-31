@@ -15,8 +15,7 @@ module.exports = {
   CC_GUESS_MS: num(env.CC_GUESS_MS, 45000),
   CC_REVEAL_MS: num(env.CC_REVEAL_MS, 12000),
   BP_GUESS_MS: num(env.BP_GUESS_MS, 40000),   // Ballpark: type a number
-  BP_BET_MS: num(env.BP_BET_MS, 40000),       // Ballpark: place chips
-  BP_REVEAL_MS: num(env.BP_REVEAL_MS, 12000),
+  BP_REVEAL_MS: num(env.BP_REVEAL_MS, 120000), // not shown: the dealer taps Next
   PC_GUESS_MS: num(env.PC_GUESS_MS, 35000),   // Price Check: type a price
   PC_REVEAL_MS: num(env.PC_REVEAL_MS, 120000), // not shown: the dealer taps Next
   SCORES_MS: num(env.SCORES_MS, 10000),   // leaderboard between rounds
